@@ -1,0 +1,1545 @@
+{
+  "_meta": {
+    "description": "Comprehensive Hong Kong merchant metadata for receipt dataset generation",
+    "purpose": "Training data planning — understand receipt layout diversity per merchant/category",
+    "last_updated": "2026-05-16",
+    "total_merchants": 120,
+    "categories": [
+      "supermarket",
+      "convenience_store",
+      "fast_food_local",
+      "fast_food_international",
+      "casual_dining",
+      "cha_chaan_teng",
+      "bakery",
+      "pharmacy_health_beauty",
+      "clothing_fashion",
+      "department_store",
+      "electronics",
+      "coffee_tea",
+      "dessert_bubble_tea",
+      "jewelry",
+      "bookstore",
+      "sporting_goods",
+      "furniture_home",
+      "specialty_other"
+    ],
+    "hk_receipt_universal_facts": {
+      "no_sales_tax": "Hong Kong has NO GST/VAT — tax line is almost always absent or zero",
+      "currency": "HKD (HK$)",
+      "language": "Traditional Chinese (NOT Simplified) + English mixed",
+      "service_charge": "10% added by sit-down restaurants only, NOT fast food or retail",
+      "common_payment_methods": ["Cash (現金)", "Octopus (八達通)", "Visa", "Mastercard", "Alipay HK", "WeChat Pay HK", "Apple Pay", "Google Pay"],
+      "tipping_culture": "Not standard — only service charge in formal restaurants",
+      "date_format": "DD/MM/YYYY most common, some use YYYY-MM-DD"
+    }
+  },
+
+  "merchants": [
+
+    {
+      "id": "parknshop",
+      "name_en": "PARKnSHOP",
+      "name_zh": "百佳超級市場",
+      "category": "supermarket",
+      "sub_category": "mass_market_supermarket",
+      "parent_company": "AS Watson Group / CK Hutchison",
+      "approx_hk_locations": 260,
+      "formats": ["PARKnSHOP", "PARKnSHOP Superstore", "Save n' Buy", "PARKnSHOP INTERNATIONAL"],
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "header": "百佳超級市場 PARKnSHOP + branch name + address + phone",
+        "item_format": "Chinese item name + English name side by side, quantity, unit price, total price",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": "MoneyBack",
+        "loyalty_on_receipt": true,
+        "loyalty_fields": ["積分 Points earned", "積分結餘 Points balance"],
+        "payment_methods_shown": ["現金 Cash", "八達通 Octopus", "Visa", "Mastercard", "WeChat Pay", "Alipay"],
+        "notable_fields": ["Trans number", "Till/Register number", "Member QR code sometimes"],
+        "layout": "single_column_items",
+        "receipt_width": "thermal_80mm",
+        "bottom_text": "Customer service hotline, return policy reminder"
+      }
+    },
+
+    {
+      "id": "wellcome",
+      "name_en": "Wellcome",
+      "name_zh": "惠康超級市場",
+      "category": "supermarket",
+      "sub_category": "mass_market_supermarket",
+      "parent_company": "DFI Retail Group (formerly Dairy Farm)",
+      "approx_hk_locations": 280,
+      "formats": ["Wellcome", "Wellcome Superstore"],
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "header": "惠康 Wellcome + branch + address",
+        "item_format": "Item name (often bilingual), price",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": "Clubcard",
+        "loyalty_on_receipt": true,
+        "loyalty_fields": ["Club Points earned", "Total Club Points"],
+        "payment_methods_shown": ["Cash", "Octopus", "Visa", "Mastercard"],
+        "notable_fields": ["Receipt number", "Cashier ID", "Clubcard member number"],
+        "layout": "single_column_items",
+        "receipt_width": "thermal_80mm"
+      }
+    },
+
+    {
+      "id": "aeon",
+      "name_en": "AEON",
+      "name_zh": "AEON / 永旺",
+      "category": "supermarket",
+      "sub_category": "japanese_hypermarket",
+      "parent_company": "AEON Co. Ltd (Japan)",
+      "approx_hk_locations": 10,
+      "formats": ["AEON", "AEON STYLE", "AEON MaxValu"],
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en_with_japanese",
+        "header": "AEON + store name in English and Chinese",
+        "item_format": "Item code, item name (sometimes trilingual EN/ZH/JP), price",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": "AEON Member",
+        "loyalty_on_receipt": true,
+        "payment_methods_shown": ["Cash", "Octopus", "Visa", "Mastercard", "AEON Card"],
+        "notable_fields": ["Item SKU codes", "Member points"],
+        "layout": "single_column_items",
+        "receipt_width": "thermal_80mm"
+      }
+    },
+
+    {
+      "id": "citysuper",
+      "name_en": "city'super",
+      "name_zh": "city'super",
+      "category": "supermarket",
+      "sub_category": "premium_supermarket",
+      "parent_company": "City Super Group",
+      "approx_hk_locations": 12,
+      "formats": ["city'super", "ThreeSixty", "Market Place by Jasons"],
+      "receipt_characteristics": {
+        "language_pattern": "english_dominant_with_zh",
+        "header": "city'super + store location in English",
+        "item_format": "English item name primary, price in HKD",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": "city'super member",
+        "loyalty_on_receipt": true,
+        "payment_methods_shown": ["Cash", "Visa", "Mastercard", "Octopus", "Amex"],
+        "notable_fields": ["Product origin sometimes listed", "Weight for fresh items"],
+        "layout": "single_column_items",
+        "receipt_width": "thermal_80mm",
+        "notes": "More English-heavy than PARKnSHOP/Wellcome due to premium/expat positioning"
+      }
+    },
+
+    {
+      "id": "threesixty",
+      "name_en": "ThreeSixty",
+      "name_zh": "ThreeSixty",
+      "category": "supermarket",
+      "sub_category": "organic_premium_supermarket",
+      "parent_company": "City Super Group",
+      "approx_hk_locations": 4,
+      "receipt_characteristics": {
+        "language_pattern": "english_dominant",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": "ThreeSixty member",
+        "payment_methods_shown": ["Cash", "Visa", "Mastercard", "Octopus"],
+        "layout": "single_column_items"
+      }
+    },
+
+    {
+      "id": "marketplace_jasons",
+      "name_en": "Market Place by Jasons",
+      "name_zh": "Market Place by Jasons",
+      "category": "supermarket",
+      "sub_category": "premium_supermarket",
+      "parent_company": "DFI Retail Group",
+      "approx_hk_locations": 5,
+      "receipt_characteristics": {
+        "language_pattern": "english_dominant_with_zh",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": "Clubcard",
+        "layout": "single_column_items"
+      }
+    },
+
+    {
+      "id": "taste",
+      "name_en": "Taste",
+      "name_zh": "Taste",
+      "category": "supermarket",
+      "sub_category": "premium_supermarket",
+      "parent_company": "ParknShop / AS Watson",
+      "approx_hk_locations": 8,
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": "MoneyBack",
+        "layout": "single_column_items"
+      }
+    },
+
+    {
+      "id": "kai_bo",
+      "name_en": "Kai Bo Food Supermarket",
+      "name_zh": "佳寶超市",
+      "category": "supermarket",
+      "sub_category": "asian_specialty_supermarket",
+      "parent_company": "JD.com (acquired 2024)",
+      "approx_hk_locations": 6,
+      "receipt_characteristics": {
+        "language_pattern": "chinese_dominant",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": null,
+        "layout": "single_column_items"
+      }
+    },
+
+    {
+      "id": "7eleven",
+      "name_en": "7-Eleven",
+      "name_zh": "7-Eleven",
+      "category": "convenience_store",
+      "sub_category": "convenience_store",
+      "parent_company": "Convenience Retail Asia (CRA) / DFI Retail",
+      "approx_hk_locations": 1013,
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "header": "7-Eleven + store address",
+        "item_format": "Item name (short), price — very compact",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": null,
+        "loyalty_on_receipt": false,
+        "payment_methods_shown": ["Octopus", "Cash", "Visa", "Mastercard"],
+        "notable_fields": ["Trans number", "Date", "Time"],
+        "layout": "minimal_single_column",
+        "receipt_width": "thermal_58mm",
+        "notes": "Very short receipts, minimal info, Octopus payment very common"
+      }
+    },
+
+    {
+      "id": "circle_k",
+      "name_en": "Circle K",
+      "name_zh": "OK便利店",
+      "category": "convenience_store",
+      "sub_category": "convenience_store",
+      "parent_company": "Convenience Retail Asia (CRA) / DFI Retail",
+      "approx_hk_locations": 349,
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "header": "OK便利店 / Circle K + store info",
+        "item_format": "Item name, price",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": "OK$ rewards occasionally",
+        "payment_methods_shown": ["Octopus", "Cash", "Visa", "Mastercard"],
+        "layout": "minimal_single_column",
+        "receipt_width": "thermal_58mm",
+        "notes": "Known as OK (OK便利店) in HK, not Circle K branding"
+      }
+    },
+
+    {
+      "id": "vango",
+      "name_en": "VanGO",
+      "name_zh": "VanGO便利店",
+      "category": "convenience_store",
+      "sub_category": "convenience_store",
+      "parent_company": "MTR Corporation",
+      "approx_hk_locations": 50,
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "header": "VanGO + station/location",
+        "item_format": "Item name, price",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": null,
+        "payment_methods_shown": ["Octopus", "Cash"],
+        "layout": "minimal_single_column",
+        "receipt_width": "thermal_58mm",
+        "notes": "Primarily in MTR stations, Octopus-dominant"
+      }
+    },
+
+    {
+      "id": "cafe_de_coral",
+      "name_en": "Café de Coral",
+      "name_zh": "大家樂",
+      "category": "fast_food_local",
+      "sub_category": "hk_style_fast_food",
+      "parent_company": "Café de Coral Holdings",
+      "approx_hk_locations": 170,
+      "receipt_characteristics": {
+        "language_pattern": "chinese_dominant_with_en",
+        "header": "大家樂 Café de Coral + branch name",
+        "item_format": "Item name in Chinese, price — set meals shown as single item",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": "My Coral (app-based)",
+        "loyalty_on_receipt": false,
+        "payment_methods_shown": ["Cash", "Octopus", "Visa", "Mastercard", "WeChat Pay", "Alipay"],
+        "notable_fields": ["Order number", "Cashier number", "Table number if dine-in"],
+        "layout": "simple_single_column",
+        "receipt_width": "thermal_80mm",
+        "notes": "No service charge as fast food; common lunch/dinner sets listed as one line"
+      }
+    },
+
+    {
+      "id": "fairwood",
+      "name_en": "Fairwood",
+      "name_zh": "大快活",
+      "category": "fast_food_local",
+      "sub_category": "hk_style_fast_food",
+      "parent_company": "Fairwood Holdings",
+      "approx_hk_locations": 130,
+      "receipt_characteristics": {
+        "language_pattern": "chinese_dominant_with_en",
+        "header": "大快活 Fairwood + branch",
+        "item_format": "Item name (Chinese), price",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": "Fairwood app rewards",
+        "payment_methods_shown": ["Cash", "Octopus", "Visa", "Mastercard"],
+        "notable_fields": ["Order number", "Cashier", "Date/time"],
+        "layout": "simple_single_column",
+        "receipt_width": "thermal_80mm"
+      }
+    },
+
+    {
+      "id": "maxims_mx",
+      "name_en": "Maxim's MX",
+      "name_zh": "美心MX",
+      "category": "fast_food_local",
+      "sub_category": "hk_style_fast_food",
+      "parent_company": "Maxim's Caterers",
+      "approx_hk_locations": 80,
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "header": "美心MX Maxim's MX + branch",
+        "item_format": "Item name bilingual, price",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": "Maxim's app",
+        "payment_methods_shown": ["Cash", "Octopus", "Visa", "Mastercard", "Alipay", "WeChat Pay"],
+        "layout": "simple_single_column",
+        "receipt_width": "thermal_80mm"
+      }
+    },
+
+    {
+      "id": "yoshinoya_hk",
+      "name_en": "Yoshinoya",
+      "name_zh": "吉野家",
+      "category": "fast_food_local",
+      "sub_category": "japanese_fast_food",
+      "parent_company": "Yoshinoya HK (local franchise)",
+      "approx_hk_locations": 55,
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "header": "吉野家 Yoshinoya + branch",
+        "item_format": "Item name (bilingual), size/option, price",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": null,
+        "payment_methods_shown": ["Cash", "Octopus", "Visa", "Mastercard"],
+        "layout": "simple_single_column",
+        "receipt_width": "thermal_80mm"
+      }
+    },
+
+    {
+      "id": "tsui_wah",
+      "name_en": "Tsui Wah Restaurant",
+      "name_zh": "翠華餐廳",
+      "category": "cha_chaan_teng",
+      "sub_category": "upscale_cha_chaan_teng",
+      "parent_company": "Tsui Wah Holdings",
+      "approx_hk_locations": 25,
+      "receipt_characteristics": {
+        "language_pattern": "chinese_dominant_with_en",
+        "header": "翠華餐廳 Tsui Wah + branch",
+        "item_format": "Item name in Chinese, price per item",
+        "has_tax_line": false,
+        "has_service_charge": true,
+        "service_charge_rate": "10%",
+        "service_charge_label": "服務費 Service Charge",
+        "loyalty_program": null,
+        "payment_methods_shown": ["Cash", "Octopus", "Visa", "Mastercard"],
+        "notable_fields": ["Table number", "Number of guests (人數)", "Subtotal (小計)", "Service charge", "Total (合計)"],
+        "layout": "table_service_format",
+        "receipt_width": "thermal_80mm",
+        "notes": "Cha chaan teng style but with service charge due to table service"
+      }
+    },
+
+    {
+      "id": "australia_dairy",
+      "name_en": "Australia Dairy Company",
+      "name_zh": "澳洲牛奶公司",
+      "category": "cha_chaan_teng",
+      "sub_category": "classic_cha_chaan_teng",
+      "approx_hk_locations": 3,
+      "receipt_characteristics": {
+        "language_pattern": "chinese_dominant",
+        "item_format": "Chinese item names, price",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "notes": "Very traditional, minimal receipt, often handwritten or basic thermal"
+      }
+    },
+
+    {
+      "id": "mcdonalds_hk",
+      "name_en": "McDonald's",
+      "name_zh": "麥當勞",
+      "category": "fast_food_international",
+      "sub_category": "western_fast_food",
+      "parent_company": "McDonald's Corp (franchise operated locally)",
+      "approx_hk_locations": 250,
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "header": "麥當勞 McDonald's + store number/address",
+        "item_format": "Item name (bilingual), options/customizations, price",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": "McDonald's app (MyM rewards)",
+        "loyalty_on_receipt": false,
+        "payment_methods_shown": ["Cash", "Octopus", "Visa", "Mastercard", "Alipay", "WeChat Pay"],
+        "notable_fields": ["Order number", "KDS order type (dine-in/takeaway)", "Cashier", "Date/time"],
+        "layout": "simple_single_column",
+        "receipt_width": "thermal_80mm",
+        "notes": "HK McDonald's receipts have both Chinese and English item names"
+      }
+    },
+
+    {
+      "id": "kfc_hk",
+      "name_en": "KFC",
+      "name_zh": "肯德基",
+      "category": "fast_food_international",
+      "sub_category": "western_fast_food",
+      "parent_company": "Yum! Brands",
+      "approx_hk_locations": 70,
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "header": "KFC 肯德基 + store info",
+        "item_format": "Item name (bilingual), combo options, price",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": null,
+        "payment_methods_shown": ["Cash", "Octopus", "Visa", "Mastercard"],
+        "layout": "simple_single_column",
+        "receipt_width": "thermal_80mm"
+      }
+    },
+
+    {
+      "id": "pizza_hut_hk",
+      "name_en": "Pizza Hut",
+      "name_zh": "必勝客",
+      "category": "fast_food_international",
+      "sub_category": "western_fast_food",
+      "approx_hk_locations": 75,
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "header": "Pizza Hut 必勝客 + branch",
+        "item_format": "Item name, size, price",
+        "has_tax_line": false,
+        "has_service_charge": true,
+        "service_charge_rate": "10%",
+        "notes": "Dine-in has service charge; delivery/takeaway typically does not",
+        "payment_methods_shown": ["Cash", "Visa", "Mastercard", "Octopus"],
+        "layout": "table_service_format_or_simple"
+      }
+    },
+
+    {
+      "id": "burger_king_hk",
+      "name_en": "Burger King",
+      "name_zh": "漢堡王",
+      "category": "fast_food_international",
+      "sub_category": "western_fast_food",
+      "approx_hk_locations": 30,
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "layout": "simple_single_column"
+      }
+    },
+
+    {
+      "id": "jollibee_hk",
+      "name_en": "Jollibee",
+      "name_zh": "快樂蜂",
+      "category": "fast_food_international",
+      "sub_category": "western_fast_food",
+      "approx_hk_locations": 10,
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "layout": "simple_single_column"
+      }
+    },
+
+    {
+      "id": "ajisen_ramen",
+      "name_en": "Ajisen Ramen",
+      "name_zh": "味千拉麵",
+      "category": "casual_dining",
+      "sub_category": "japanese_casual",
+      "approx_hk_locations": 25,
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "has_tax_line": false,
+        "has_service_charge": true,
+        "service_charge_rate": "10%",
+        "notable_fields": ["Table number", "Pax", "Sub-total", "Service charge 10%", "Total"],
+        "layout": "table_service_format"
+      }
+    },
+
+    {
+      "id": "genki_sushi",
+      "name_en": "Genki Sushi",
+      "name_zh": "元氣壽司",
+      "category": "casual_dining",
+      "sub_category": "japanese_casual",
+      "approx_hk_locations": 30,
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "has_tax_line": false,
+        "has_service_charge": true,
+        "service_charge_rate": "10%",
+        "notable_fields": ["Table number", "Pax", "Sub-total", "Service charge", "Total"],
+        "layout": "table_service_format",
+        "notes": "Conveyor belt sushi — items are individually small prices, long item list"
+      }
+    },
+
+    {
+      "id": "ippudo_hk",
+      "name_en": "Ippudo",
+      "name_zh": "一風堂",
+      "category": "casual_dining",
+      "sub_category": "japanese_casual",
+      "approx_hk_locations": 8,
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "has_tax_line": false,
+        "has_service_charge": true,
+        "service_charge_rate": "10%",
+        "layout": "table_service_format"
+      }
+    },
+
+    {
+      "id": "tim_ho_wan",
+      "name_en": "Tim Ho Wan",
+      "name_zh": "添好運",
+      "category": "casual_dining",
+      "sub_category": "dim_sum_restaurant",
+      "approx_hk_locations": 10,
+      "receipt_characteristics": {
+        "language_pattern": "chinese_dominant_with_en",
+        "has_tax_line": false,
+        "has_service_charge": true,
+        "service_charge_rate": "10%",
+        "notable_fields": ["Table", "Pax", "Order items with dim sum names in Chinese", "Sub-total", "Service charge", "Total"],
+        "layout": "table_service_format"
+      }
+    },
+
+    {
+      "id": "hui_lau_shan",
+      "name_en": "Hui Lau Shan",
+      "name_zh": "許留山",
+      "category": "casual_dining",
+      "sub_category": "dessert_cafe",
+      "approx_hk_locations": 40,
+      "receipt_characteristics": {
+        "language_pattern": "chinese_dominant_with_en",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "notes": "Counter service dessert chain, no service charge",
+        "layout": "simple_single_column"
+      }
+    },
+
+    {
+      "id": "pacific_coffee",
+      "name_en": "Pacific Coffee",
+      "name_zh": "太平洋咖啡",
+      "category": "coffee_tea",
+      "sub_category": "coffee_chain",
+      "parent_company": "China Resources",
+      "approx_hk_locations": 120,
+      "receipt_characteristics": {
+        "language_pattern": "english_dominant_with_zh",
+        "header": "Pacific Coffee 太平洋咖啡 + branch",
+        "item_format": "Item name (English primary), size/options, price",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": "Pacific Coffee app rewards",
+        "payment_methods_shown": ["Cash", "Octopus", "Visa", "Mastercard", "Alipay", "WeChat Pay"],
+        "notable_fields": ["Order number", "Barista name sometimes"],
+        "layout": "simple_single_column",
+        "receipt_width": "thermal_58mm_or_80mm"
+      }
+    },
+
+    {
+      "id": "starbucks_hk",
+      "name_en": "Starbucks",
+      "name_zh": "星巴克",
+      "category": "coffee_tea",
+      "sub_category": "coffee_chain",
+      "approx_hk_locations": 200,
+      "receipt_characteristics": {
+        "language_pattern": "english_dominant",
+        "header": "Starbucks + store name/number",
+        "item_format": "Item name in English, customizations listed below, price",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": "Starbucks Rewards",
+        "payment_methods_shown": ["Cash", "Visa", "Mastercard", "Octopus", "Alipay", "WeChat Pay"],
+        "notable_fields": ["Order number", "Star balance"],
+        "layout": "standard_starbucks_format",
+        "receipt_width": "thermal_80mm",
+        "notes": "Very English-heavy, customization details on sub-lines"
+      }
+    },
+
+    {
+      "id": "mccafe_hk",
+      "name_en": "McCafé",
+      "name_zh": "麥咖啡",
+      "category": "coffee_tea",
+      "sub_category": "coffee_chain",
+      "parent_company": "McDonald's HK",
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "layout": "simple_single_column"
+      }
+    },
+
+    {
+      "id": "gong_cha",
+      "name_en": "Gong Cha",
+      "name_zh": "貢茶",
+      "category": "dessert_bubble_tea",
+      "sub_category": "bubble_tea",
+      "approx_hk_locations": 60,
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "header": "貢茶 Gong Cha + branch",
+        "item_format": "Drink name, size, sugar level, ice level, toppings, price",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "payment_methods_shown": ["Cash", "Octopus", "Visa", "Mastercard", "Alipay", "WeChat Pay"],
+        "notable_fields": ["Order number", "Customization details per item"],
+        "layout": "simple_single_column",
+        "receipt_width": "thermal_58mm",
+        "notes": "Customization sub-lines are very common (sugar %, ice level, toppings)"
+      }
+    },
+
+    {
+      "id": "chatime",
+      "name_en": "Chatime",
+      "name_zh": "日出茶太",
+      "category": "dessert_bubble_tea",
+      "sub_category": "bubble_tea",
+      "approx_hk_locations": 30,
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "layout": "simple_single_column"
+      }
+    },
+
+    {
+      "id": "tiger_sugar",
+      "name_en": "Tiger Sugar",
+      "name_zh": "老虎堂",
+      "category": "dessert_bubble_tea",
+      "sub_category": "bubble_tea",
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "layout": "simple_single_column"
+      }
+    },
+
+    {
+      "id": "watsons",
+      "name_en": "Watsons",
+      "name_zh": "屈臣氏",
+      "category": "pharmacy_health_beauty",
+      "sub_category": "health_beauty_chain",
+      "parent_company": "AS Watson Group / CK Hutchison",
+      "approx_hk_locations": 161,
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "header": "屈臣氏 Watsons + branch address",
+        "item_format": "SKU barcode, item name (bilingual), qty, price",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": "Watsons app member card",
+        "loyalty_on_receipt": true,
+        "loyalty_fields": ["Member discount", "Points earned", "Points balance"],
+        "payment_methods_shown": ["Cash", "Octopus", "Visa", "Mastercard", "WeChat Pay", "Alipay"],
+        "notable_fields": ["Receipt number", "SKU codes alongside items", "Member number"],
+        "layout": "single_column_with_skus",
+        "receipt_width": "thermal_80mm"
+      }
+    },
+
+    {
+      "id": "mannings",
+      "name_en": "Mannings",
+      "name_zh": "萬寧",
+      "category": "pharmacy_health_beauty",
+      "sub_category": "health_beauty_chain",
+      "parent_company": "DFI Retail Group",
+      "approx_hk_locations": 300,
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "header": "萬寧 Mannings + branch",
+        "item_format": "Item name (bilingual), price",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": "Mannings member / Clubcard",
+        "loyalty_on_receipt": true,
+        "payment_methods_shown": ["Cash", "Octopus", "Visa", "Mastercard"],
+        "layout": "single_column_items",
+        "receipt_width": "thermal_80mm"
+      }
+    },
+
+    {
+      "id": "sasa",
+      "name_en": "Sa Sa",
+      "name_zh": "莎莎",
+      "category": "pharmacy_health_beauty",
+      "sub_category": "cosmetics_specialty",
+      "parent_company": "Sa Sa International Holdings",
+      "approx_hk_locations": 80,
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "header": "莎莎 Sa Sa + branch",
+        "item_format": "Item name (bilingual, often brand name prominent), price",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": "Sa Sa membership",
+        "loyalty_on_receipt": true,
+        "payment_methods_shown": ["Cash", "Visa", "Mastercard", "Octopus", "Alipay", "WeChat Pay"],
+        "notable_fields": ["Member discount", "Points", "Brand names prominent"],
+        "layout": "single_column_items",
+        "receipt_width": "thermal_80mm"
+      }
+    },
+
+    {
+      "id": "bonjour",
+      "name_en": "Bonjour",
+      "name_zh": "卓悅",
+      "category": "pharmacy_health_beauty",
+      "sub_category": "cosmetics_specialty",
+      "parent_company": "Bonjour Holdings",
+      "approx_hk_locations": 50,
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": "Bonjour member",
+        "layout": "single_column_items"
+      }
+    },
+
+    {
+      "id": "maxims_bakery",
+      "name_en": "Maxim's Cakes",
+      "name_zh": "美心西餅",
+      "category": "bakery",
+      "sub_category": "hk_bakery_chain",
+      "parent_company": "Maxim's Caterers",
+      "approx_hk_locations": 148,
+      "receipt_characteristics": {
+        "language_pattern": "chinese_dominant_with_en",
+        "header": "美心西餅 Maxim's Cakes + branch",
+        "item_format": "Item name (Chinese primary), qty, price",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": "Maxim's app",
+        "payment_methods_shown": ["Cash", "Octopus", "Visa", "Mastercard"],
+        "notable_fields": ["Weight for bread items sometimes", "Bundle deal breakdowns"],
+        "layout": "simple_single_column",
+        "receipt_width": "thermal_58mm_or_80mm"
+      }
+    },
+
+    {
+      "id": "saint_honore",
+      "name_en": "Saint Honore Cake Shop",
+      "name_zh": "聖安娜餅屋",
+      "category": "bakery",
+      "sub_category": "hk_bakery_chain",
+      "approx_hk_locations": 40,
+      "receipt_characteristics": {
+        "language_pattern": "chinese_dominant_with_en",
+        "header": "聖安娜餅屋 + branch",
+        "item_format": "Item name (Chinese), qty, price",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": "Member card",
+        "layout": "simple_single_column",
+        "receipt_width": "thermal_58mm"
+      }
+    },
+
+    {
+      "id": "tai_cheong_bakery",
+      "name_en": "Tai Cheong Bakery",
+      "name_zh": "泰昌餅家",
+      "category": "bakery",
+      "sub_category": "traditional_hk_bakery",
+      "approx_hk_locations": 10,
+      "receipt_characteristics": {
+        "language_pattern": "chinese_dominant",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": null,
+        "notes": "Traditional bakery, simple receipts",
+        "layout": "simple_single_column"
+      }
+    },
+
+    {
+      "id": "kee_wah_bakery",
+      "name_en": "Kee Wah Bakery",
+      "name_zh": "奇華餅家",
+      "category": "bakery",
+      "sub_category": "traditional_hk_bakery",
+      "approx_hk_locations": 25,
+      "receipt_characteristics": {
+        "language_pattern": "chinese_dominant_with_en",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": "Member card",
+        "notes": "Traditional HK style cakes and cookies, simple receipts",
+        "layout": "simple_single_column"
+      }
+    },
+
+    {
+      "id": "arome_bakery",
+      "name_en": "Arome Bakery",
+      "name_zh": "香港麵包店",
+      "category": "bakery",
+      "sub_category": "hk_bakery_chain",
+      "approx_hk_locations": 30,
+      "receipt_characteristics": {
+        "language_pattern": "chinese_dominant_with_en",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "layout": "simple_single_column"
+      }
+    },
+
+    {
+      "id": "breadtalk_hk",
+      "name_en": "BreadTalk",
+      "name_zh": "麵包新語",
+      "category": "bakery",
+      "sub_category": "asian_bakery_chain",
+      "approx_hk_locations": 15,
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "layout": "simple_single_column"
+      }
+    },
+
+    {
+      "id": "uniqlo_hk",
+      "name_en": "UNIQLO",
+      "name_zh": "優衣庫",
+      "category": "clothing_fashion",
+      "sub_category": "international_fast_fashion",
+      "parent_company": "Fast Retailing (Japan)",
+      "approx_hk_locations": 30,
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "header": "UNIQLO 優衣庫 + mall/branch",
+        "item_format": "Item name (English primary), item code, size/colour, price",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": "UNIQLO membership",
+        "payment_methods_shown": ["Cash", "Visa", "Mastercard", "Octopus", "Alipay", "WeChat Pay"],
+        "notable_fields": ["Staff ID", "Receipt number", "Item codes", "Return policy"],
+        "layout": "retail_with_item_codes",
+        "receipt_width": "thermal_80mm",
+        "notes": "Items have model codes listed — useful for returns"
+      }
+    },
+
+    {
+      "id": "giordano_hk",
+      "name_en": "Giordano",
+      "name_zh": "佐丹奴",
+      "category": "clothing_fashion",
+      "sub_category": "local_hk_fashion",
+      "parent_company": "Giordano International",
+      "approx_hk_locations": 50,
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "header": "Giordano 佐丹奴 + branch",
+        "item_format": "Item name/code, size, price",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": "Giordano membership",
+        "layout": "retail_with_item_codes"
+      }
+    },
+
+    {
+      "id": "g2000_hk",
+      "name_en": "G2000",
+      "name_zh": "G2000",
+      "category": "clothing_fashion",
+      "sub_category": "local_hk_fashion",
+      "approx_hk_locations": 60,
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": "G2000 member",
+        "layout": "retail_with_item_codes"
+      }
+    },
+
+    {
+      "id": "bossini_hk",
+      "name_en": "Bossini",
+      "name_zh": "堡獅龍",
+      "category": "clothing_fashion",
+      "sub_category": "local_hk_fashion",
+      "approx_hk_locations": 30,
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "layout": "retail_with_item_codes"
+      }
+    },
+
+    {
+      "id": "hm_hk",
+      "name_en": "H&M",
+      "name_zh": "H&M",
+      "category": "clothing_fashion",
+      "sub_category": "international_fast_fashion",
+      "approx_hk_locations": 15,
+      "receipt_characteristics": {
+        "language_pattern": "english_dominant",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": "H&M Member",
+        "layout": "retail_with_item_codes"
+      }
+    },
+
+    {
+      "id": "zara_hk",
+      "name_en": "Zara",
+      "name_zh": "Zara",
+      "category": "clothing_fashion",
+      "sub_category": "international_fast_fashion",
+      "approx_hk_locations": 8,
+      "receipt_characteristics": {
+        "language_pattern": "english_dominant",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "layout": "retail_with_item_codes"
+      }
+    },
+
+    {
+      "id": "muji_hk",
+      "name_en": "MUJI",
+      "name_zh": "無印良品",
+      "category": "clothing_fashion",
+      "sub_category": "japanese_lifestyle_retail",
+      "approx_hk_locations": 20,
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "header": "無印良品 MUJI + branch",
+        "item_format": "Item name (bilingual), item code, price",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": "MUJI Passport",
+        "payment_methods_shown": ["Cash", "Visa", "Mastercard", "Octopus", "Alipay", "WeChat Pay"],
+        "layout": "retail_with_item_codes"
+      }
+    },
+
+    {
+      "id": "sogo_hk",
+      "name_en": "SOGO",
+      "name_zh": "崇光百貨",
+      "category": "department_store",
+      "sub_category": "japanese_department_store",
+      "approx_hk_locations": 2,
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "header": "崇光百貨 SOGO + store",
+        "item_format": "Item name (bilingual), department, price",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": "SOGO member",
+        "payment_methods_shown": ["Cash", "Visa", "Mastercard", "Octopus", "UnionPay", "Alipay", "WeChat Pay"],
+        "notable_fields": ["Department name", "Staff ID", "Receipt number", "Member discount"],
+        "layout": "department_store_format",
+        "notes": "Receipts may cover items from multiple departments"
+      }
+    },
+
+    {
+      "id": "yata_hk",
+      "name_en": "Yata",
+      "name_zh": "一田百貨",
+      "category": "department_store",
+      "sub_category": "local_department_store",
+      "approx_hk_locations": 8,
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": "Yata member",
+        "layout": "department_store_format"
+      }
+    },
+
+    {
+      "id": "wing_on",
+      "name_en": "Wing On Department Store",
+      "name_zh": "永安百貨",
+      "category": "department_store",
+      "sub_category": "local_department_store",
+      "approx_hk_locations": 3,
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "layout": "department_store_format"
+      }
+    },
+
+    {
+      "id": "fortress_hk",
+      "name_en": "Fortress",
+      "name_zh": "豐澤",
+      "category": "electronics",
+      "sub_category": "consumer_electronics_chain",
+      "parent_company": "AS Watson Group",
+      "approx_hk_locations": 60,
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "header": "豐澤 Fortress + branch",
+        "item_format": "Item name (bilingual), model number, serial number, price",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": "MoneyBack",
+        "payment_methods_shown": ["Cash", "Visa", "Mastercard", "Octopus", "Alipay", "WeChat Pay", "Installment"],
+        "notable_fields": ["Model number", "Serial number", "Warranty info", "Receipt number"],
+        "layout": "electronics_retail_format",
+        "receipt_width": "thermal_80mm_or_a4",
+        "notes": "Electronics receipts often include model/serial numbers for warranty — sometimes A4 paper not thermal"
+      }
+    },
+
+    {
+      "id": "broadway_hk",
+      "name_en": "Broadway",
+      "name_zh": "百老匯電器",
+      "category": "electronics",
+      "sub_category": "consumer_electronics_chain",
+      "parent_company": "DFI Retail Group",
+      "approx_hk_locations": 40,
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "header": "百老匯 Broadway + branch",
+        "item_format": "Item name, model, serial, price",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": "Clubcard",
+        "notable_fields": ["Model number", "Serial number", "Warranty period", "Technician ID"],
+        "layout": "electronics_retail_format"
+      }
+    },
+
+    {
+      "id": "apple_store_hk",
+      "name_en": "Apple Store",
+      "name_zh": "Apple Store",
+      "category": "electronics",
+      "sub_category": "brand_flagship_store",
+      "approx_hk_locations": 3,
+      "receipt_characteristics": {
+        "language_pattern": "english_dominant",
+        "header": "Apple + store location",
+        "item_format": "Product name (English), model/storage/color, price",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": null,
+        "payment_methods_shown": ["Visa", "Mastercard", "Apple Pay", "Cash"],
+        "notable_fields": ["Serial number", "IMEI for phones", "Apple Care details"],
+        "layout": "brand_store_format",
+        "notes": "Very English-heavy, distinctive Apple receipt format"
+      }
+    },
+
+    {
+      "id": "ikea_hk",
+      "name_en": "IKEA",
+      "name_zh": "宜家家居",
+      "category": "furniture_home",
+      "sub_category": "furniture_homeware",
+      "approx_hk_locations": 3,
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "header": "IKEA 宜家家居 + store",
+        "item_format": "Item name (bilingual), item number, qty, price",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": "IKEA Family",
+        "payment_methods_shown": ["Cash", "Visa", "Mastercard", "IKEA Family card"],
+        "notable_fields": ["Article number", "Co-worker ID", "Long receipts for large purchases"],
+        "layout": "retail_with_item_codes",
+        "receipt_width": "a4_thermal"
+      }
+    },
+
+    {
+      "id": "chow_tai_fook",
+      "name_en": "Chow Tai Fook",
+      "name_zh": "周大福",
+      "category": "jewelry",
+      "sub_category": "jewelry_chain",
+      "approx_hk_locations": 60,
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "header": "周大福 Chow Tai Fook + branch",
+        "item_format": "Item description (bilingual), weight (for gold), price",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": "Chow Tai Fook member",
+        "payment_methods_shown": ["Cash", "Visa", "Mastercard", "Octopus", "UnionPay", "Alipay", "WeChat Pay"],
+        "notable_fields": ["Gold purity (999/916)", "Weight in grams", "Gold price per gram", "Certificate number for diamonds"],
+        "layout": "jewelry_retail_format",
+        "notes": "Gold receipts show weight and price-per-gram — distinctive"
+      }
+    },
+
+    {
+      "id": "chow_sang_sang",
+      "name_en": "Chow Sang Sang",
+      "name_zh": "周生生",
+      "category": "jewelry",
+      "sub_category": "jewelry_chain",
+      "approx_hk_locations": 55,
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "notable_fields": ["Gold weight", "Purity", "Certificate number"],
+        "layout": "jewelry_retail_format"
+      }
+    },
+
+    {
+      "id": "luk_fook",
+      "name_en": "Luk Fook",
+      "name_zh": "六福珠寶",
+      "category": "jewelry",
+      "sub_category": "jewelry_chain",
+      "approx_hk_locations": 55,
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "notable_fields": ["Gold weight", "Purity", "Certificate number"],
+        "layout": "jewelry_retail_format"
+      }
+    },
+
+    {
+      "id": "commercial_press",
+      "name_en": "Commercial Press",
+      "name_zh": "商務印書館",
+      "category": "bookstore",
+      "sub_category": "bookstore_chain",
+      "approx_hk_locations": 25,
+      "receipt_characteristics": {
+        "language_pattern": "chinese_dominant_with_en",
+        "header": "商務印書館 + branch",
+        "item_format": "Book title (Chinese), ISBN sometimes, price",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": "Member card",
+        "layout": "simple_single_column"
+      }
+    },
+
+    {
+      "id": "joint_publishing",
+      "name_en": "Joint Publishing",
+      "name_zh": "三聯書店",
+      "category": "bookstore",
+      "sub_category": "bookstore_chain",
+      "approx_hk_locations": 10,
+      "receipt_characteristics": {
+        "language_pattern": "chinese_dominant",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "layout": "simple_single_column"
+      }
+    },
+
+    {
+      "id": "eslite",
+      "name_en": "Eslite Spectrum",
+      "name_zh": "誠品書店",
+      "category": "bookstore",
+      "sub_category": "lifestyle_bookstore",
+      "approx_hk_locations": 2,
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": "Eslite member",
+        "layout": "retail_format"
+      }
+    },
+
+    {
+      "id": "dont_donki",
+      "name_en": "Don Don Donki",
+      "name_zh": "驚安の殿堂",
+      "category": "specialty_other",
+      "sub_category": "japanese_variety_store",
+      "parent_company": "Pan Pacific International Holdings (Japan)",
+      "approx_hk_locations": 10,
+      "receipt_characteristics": {
+        "language_pattern": "trilingual_zh_en_jp",
+        "header": "驚安の殿堂 Don Don Donki + branch",
+        "item_format": "Item name (Japanese/Chinese/English mixed), barcode, price",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": "Majica card",
+        "payment_methods_shown": ["Cash", "Visa", "Mastercard", "Octopus", "Alipay", "WeChat Pay", "UnionPay"],
+        "notable_fields": ["Item barcodes", "Japanese product names", "Long receipts"],
+        "layout": "single_column_items",
+        "notes": "Items often have Japanese names alongside Chinese — unique trilingual pattern"
+      }
+    },
+
+    {
+      "id": "759_store",
+      "name_en": "759 Store",
+      "name_zh": "759阿信屋",
+      "category": "specialty_other",
+      "sub_category": "japanese_snack_variety",
+      "approx_hk_locations": 150,
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en_with_japanese",
+        "header": "759阿信屋 + branch",
+        "item_format": "Item name (Chinese/Japanese), barcode, price",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": "Member card",
+        "payment_methods_shown": ["Cash", "Octopus", "Visa", "Mastercard"],
+        "notes": "Similar to Don Don Donki — Japanese snack products, sometimes Japanese on receipt",
+        "layout": "single_column_items"
+      }
+    },
+
+    {
+      "id": "best_mart_360",
+      "name_en": "Best Mart 360",
+      "name_zh": "優品360",
+      "category": "specialty_other",
+      "sub_category": "japanese_variety_store",
+      "approx_hk_locations": 50,
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "layout": "single_column_items"
+      }
+    },
+
+    {
+      "id": "optical_88",
+      "name_en": "Optical 88",
+      "name_zh": "光學88",
+      "category": "specialty_other",
+      "sub_category": "optical_chain",
+      "approx_hk_locations": 80,
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "notable_fields": ["Prescription details", "Frame model number", "Lens specifications"],
+        "layout": "specialty_retail_format"
+      }
+    },
+
+    {
+      "id": "dfs_galleria",
+      "name_en": "DFS Galleria",
+      "name_zh": "DFS 集團",
+      "category": "specialty_other",
+      "sub_category": "duty_free_luxury",
+      "approx_hk_locations": 3,
+      "receipt_characteristics": {
+        "language_pattern": "english_dominant",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "payment_methods_shown": ["Visa", "Mastercard", "Amex", "UnionPay", "Cash"],
+        "notable_fields": ["Passport details for tourist purchases", "Brand name prominent"],
+        "layout": "luxury_retail_format"
+      }
+    },
+
+    {
+      "id": "watson_wine",
+      "name_en": "Watson's Wine",
+      "name_zh": "屈臣氏酒窖",
+      "category": "specialty_other",
+      "sub_category": "wine_spirits",
+      "parent_company": "AS Watson Group",
+      "approx_hk_locations": 15,
+      "receipt_characteristics": {
+        "language_pattern": "english_dominant_with_zh",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": "MoneyBack",
+        "layout": "retail_format"
+      }
+    },
+
+    {
+      "id": "maxims_restaurant",
+      "name_en": "Maxim's Restaurant Group",
+      "name_zh": "美心集團餐廳",
+      "category": "casual_dining",
+      "sub_category": "local_restaurant_group",
+      "parent_company": "Maxim's Caterers",
+      "approx_hk_locations": 100,
+      "formats": ["Maxim's Chinese Restaurant", "Jade Garden", "翡翠拉麵小籠包", "Maxim's Palace"],
+      "receipt_characteristics": {
+        "language_pattern": "chinese_dominant_with_en",
+        "has_tax_line": false,
+        "has_service_charge": true,
+        "service_charge_rate": "10%",
+        "notable_fields": ["Table number", "Pax", "Sub-total", "10% service charge", "Total"],
+        "layout": "table_service_format",
+        "notes": "Maxim's operates many restaurant formats — all typically have service charge"
+      }
+    },
+
+    {
+      "id": "mtr_station",
+      "name_en": "MTR",
+      "name_zh": "香港地鐵",
+      "category": "specialty_other",
+      "sub_category": "transportation",
+      "parent_company": "MTR Corporation",
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "header": "MTR 香港地鐵",
+        "item_format": "From station → To station, fare",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "notable_fields": ["Departure station", "Arrival station", "Fare", "Transaction time", "Card number (last digits)"],
+        "layout": "transport_receipt_format",
+        "notes": "Very unique format — stations not items, fare not price list"
+      }
+    },
+
+    {
+      "id": "mtr_shops_hk",
+      "name_en": "MTR Shops (general)",
+      "name_zh": "港鐵商店",
+      "category": "specialty_other",
+      "sub_category": "transit_retail",
+      "notes": "Various small retailers inside MTR stations — receipts vary by individual merchant"
+    },
+
+    {
+      "id": "wellcome_superstore",
+      "name_en": "Wellcome Superstore",
+      "name_zh": "惠康超級廣場",
+      "category": "supermarket",
+      "sub_category": "large_format_supermarket",
+      "parent_company": "DFI Retail Group",
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": "Clubcard",
+        "layout": "single_column_items",
+        "notes": "Same format as regular Wellcome but often longer receipts"
+      }
+    },
+
+    {
+      "id": "parknshop_superstore",
+      "name_en": "PARKnSHOP Superstore",
+      "name_zh": "百佳超級廣場",
+      "category": "supermarket",
+      "sub_category": "large_format_supermarket",
+      "parent_company": "AS Watson Group",
+      "receipt_characteristics": {
+        "language_pattern": "bilingual_zh_en",
+        "has_tax_line": false,
+        "has_service_charge": false,
+        "loyalty_program": "MoneyBack",
+        "layout": "single_column_items"
+      }
+    }
+  ],
+
+  "receipt_category_templates": {
+    "supermarket": {
+      "typical_fields": ["store_name_bilingual", "branch_address", "phone", "date", "time", "cashier_id", "till_number", "transaction_number", "items_list_bilingual", "subtotal", "discount_if_any", "total", "payment_method", "change_if_cash", "loyalty_points_earned", "loyalty_balance", "hotline", "return_policy"],
+      "has_tax_line": false,
+      "has_service_charge": false,
+      "language_pattern": "bilingual_zh_en",
+      "item_count_range": [3, 30],
+      "common_payment": ["Cash", "Octopus", "Visa", "Mastercard"]
+    },
+    "convenience_store": {
+      "typical_fields": ["store_name", "store_address", "date", "time", "items_list", "total", "payment_method", "change_if_cash"],
+      "has_tax_line": false,
+      "has_service_charge": false,
+      "language_pattern": "bilingual_zh_en",
+      "item_count_range": [1, 8],
+      "receipt_width": "thermal_58mm",
+      "common_payment": ["Octopus", "Cash"]
+    },
+    "fast_food_local": {
+      "typical_fields": ["restaurant_name_bilingual", "branch", "order_number", "cashier", "date", "time", "items_ordered", "total", "payment_method", "change_if_cash"],
+      "has_tax_line": false,
+      "has_service_charge": false,
+      "language_pattern": "chinese_dominant_with_en",
+      "item_count_range": [1, 6],
+      "common_payment": ["Cash", "Octopus"]
+    },
+    "casual_dining": {
+      "typical_fields": ["restaurant_name_bilingual", "branch_address", "date", "time", "table_number", "pax", "items_ordered", "subtotal", "service_charge_10pct", "total", "payment_method"],
+      "has_tax_line": false,
+      "has_service_charge": true,
+      "service_charge_rate": 0.10,
+      "language_pattern": "chinese_dominant_with_en",
+      "item_count_range": [2, 15],
+      "common_payment": ["Cash", "Visa", "Mastercard", "Octopus"]
+    },
+    "pharmacy_health_beauty": {
+      "typical_fields": ["store_name_bilingual", "branch", "receipt_number", "date", "time", "items_with_sku", "subtotal", "member_discount", "total", "payment_method", "points_earned", "points_balance"],
+      "has_tax_line": false,
+      "has_service_charge": false,
+      "language_pattern": "bilingual_zh_en",
+      "item_count_range": [1, 10],
+      "common_payment": ["Cash", "Octopus", "Visa", "Mastercard"]
+    },
+    "bakery": {
+      "typical_fields": ["bakery_name_bilingual", "branch", "date", "time", "items_list", "total", "payment_method"],
+      "has_tax_line": false,
+      "has_service_charge": false,
+      "language_pattern": "chinese_dominant_with_en",
+      "item_count_range": [1, 8],
+      "receipt_width": "thermal_58mm",
+      "common_payment": ["Cash", "Octopus"]
+    },
+    "clothing_fashion": {
+      "typical_fields": ["brand_name", "branch", "receipt_number", "date", "time", "staff_id", "items_with_codes", "subtotal", "member_discount_if_any", "total", "payment_method", "return_policy"],
+      "has_tax_line": false,
+      "has_service_charge": false,
+      "language_pattern": "bilingual_zh_en",
+      "item_count_range": [1, 5],
+      "common_payment": ["Cash", "Visa", "Mastercard", "Octopus"]
+    },
+    "electronics": {
+      "typical_fields": ["store_name_bilingual", "branch", "receipt_number", "date", "time", "staff_id", "items_with_model_serial", "subtotal", "discount_if_any", "total", "payment_method", "warranty_info"],
+      "has_tax_line": false,
+      "has_service_charge": false,
+      "language_pattern": "bilingual_zh_en",
+      "item_count_range": [1, 3],
+      "receipt_format": "sometimes_a4",
+      "notes": "Serial numbers and model numbers are distinctive fields"
+    },
+    "coffee_tea": {
+      "typical_fields": ["brand_name", "branch", "order_number", "date", "time", "items_with_customizations", "total", "payment_method"],
+      "has_tax_line": false,
+      "has_service_charge": false,
+      "language_pattern": "varies_by_brand",
+      "item_count_range": [1, 4],
+      "common_payment": ["Cash", "Octopus", "Visa", "Mastercard", "Alipay", "WeChat Pay"]
+    },
+    "dessert_bubble_tea": {
+      "typical_fields": ["brand_name", "branch", "order_number", "date", "time", "drink_items_with_customization", "total", "payment_method"],
+      "has_tax_line": false,
+      "has_service_charge": false,
+      "language_pattern": "bilingual_zh_en",
+      "item_count_range": [1, 5],
+      "receipt_width": "thermal_58mm",
+      "notes": "Customizations (sugar %, ice level, toppings) appear as sub-lines"
+    }
+  },
+
+  "hk_specific_vocabulary": {
+    "subtotal": ["小計", "Sub-total", "Subtotal"],
+    "total": ["合計", "總計", "Total", "TOTAL"],
+    "discount": ["折扣", "優惠", "Discount", "Savings"],
+    "service_charge": ["服務費", "Service Charge", "Svc Chg"],
+    "payment_cash": ["現金", "Cash"],
+    "payment_octopus": ["八達通", "Octopus"],
+    "change": ["找續", "找數", "Change"],
+    "date": ["日期", "Date"],
+    "time": ["時間", "Time"],
+    "table": ["枱號", "Table No.", "座位"],
+    "pax": ["人數", "Pax", "Covers"],
+    "points_earned": ["積分", "Points", "Points Earned"],
+    "points_balance": ["積分結餘", "Points Balance"],
+    "member": ["會員", "Member"],
+    "receipt_number": ["收據編號", "Receipt No.", "Trans No."],
+    "cashier": ["收銀員", "Cashier", "服務員"],
+    "order_number": ["訂單號", "Order No.", "Order #"],
+    "staff": ["員工", "Staff", "Served by"],
+    "thank_you": ["感謝惠顧", "Thank you", "歡迎再臨"]
+  }
+}
