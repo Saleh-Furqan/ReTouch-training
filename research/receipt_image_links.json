@@ -1,0 +1,258 @@
+{
+  "_meta": {
+    "purpose": "Curated list of real HK merchant receipt image URLs for training data reference",
+    "created": "2026-05-16",
+    "methodology": "Web search across OpenRice, Coconuts HK, TripAdvisor, and news media",
+    "access_note": "OpenRice URLs require a real browser — BytePlus bot-protection blocks automated access. Direct CDN URLs are always accessible.",
+    "openrice_url_patterns": {
+      "english_receipt": "https://www.openrice.com/en/hongkong/p-receipt-{merchant-slug}-p{id}",
+      "chinese_receipt": "https://www.openrice.com/en/hongkong/p-%E6%94%B6%E6%93%9A-{merchant-slug}-p{id}",
+      "note": "收據 (receipt) URL-encodes to %E6%94%B6%E6%93%9A. Browse merchant photo pages in a browser and filter by the 收據 tab to find more."
+    }
+  },
+
+  "confirmed_receipt_links": [
+    {
+      "name_en": "Starbucks",
+      "name_zh": "星巴克",
+      "category": "coffee_tea",
+      "location_count_hk": 170,
+      "links": [
+        {
+          "url": "https://www.openrice.com/en/hongkong/p-receipt-starbucks-coffee-p2759974",
+          "source": "openrice",
+          "access": "browser_only",
+          "notes": "EN receipt tab, Tuen Mun branch region"
+        },
+        {
+          "url": "https://www.openrice.com/en/hongkong/p-receipt-starbucks-coffee-p2597865",
+          "source": "openrice",
+          "access": "browser_only",
+          "notes": "EN receipt tab"
+        },
+        {
+          "url": "https://www.openrice.com/en/hongkong/p-%E6%94%B6%E6%93%9A-starbucks-coffee-p7750549",
+          "source": "openrice",
+          "access": "browser_only",
+          "notes": "ZH receipt tab (收據), Tuen Mun branch"
+        }
+      ],
+      "receipt_characteristics": {
+        "header": "STARBUCKS COFFEE / 星巴克咖啡, store address in English",
+        "currency": "HK$",
+        "tax_line": false,
+        "service_charge": false,
+        "items": "Beverage size + customisation, e.g. 'Grande Caramel Macchiato'",
+        "payment_methods": "Octopus, Visa, Mastercard, Starbucks Card, cash",
+        "receipt_footer": "Survey URL, star rewards barcode"
+      }
+    },
+    {
+      "name_en": "Cafe de Coral",
+      "name_zh": "大家樂",
+      "category": "fast_food_local",
+      "location_count_hk": 155,
+      "links": [
+        {
+          "url": "https://www.openrice.com/en/hongkong/p-%E6%94%B6%E6%93%9A-cafe-de-coral-p7897839",
+          "source": "openrice",
+          "access": "browser_only",
+          "notes": "ZH receipt tab (收據), Ngau Tau Kok branch"
+        }
+      ],
+      "receipt_characteristics": {
+        "header": "大家樂 / CAFÉ DE CORAL, store number and address",
+        "currency": "HK$",
+        "tax_line": false,
+        "service_charge": false,
+        "ordering_system": "Counter order — customer gets a numbered ticket, picks up food when number called",
+        "items": "Set meal number + description, e.g. 'Set A 豬扒飯'",
+        "payment_methods": "Octopus (most common), cash",
+        "typical_spend": "HK$35-80 per person"
+      }
+    },
+    {
+      "name_en": "Genki Sushi",
+      "name_zh": "元氣壽司",
+      "category": "casual_dining",
+      "location_count_hk": 85,
+      "links": [
+        {
+          "url": "https://cdn.coconuts.co/coconuts/wp-content/uploads/2021/10/genki-receipt-hk.png",
+          "source": "coconuts_hk_cdn",
+          "access": "direct_image",
+          "notes": "From viral QR-code prank article (Oct 2021). Shows real Genki Sushi HK receipt format — bill is anomalously HK$10,090 due to ~100 prank orders. Article: https://coconuts.co/hongkong/qr-code-prank-leaves-genki-sushi-customer-with-hk10000-bill/"
+        }
+      ],
+      "receipt_characteristics": {
+        "header": "Genki Sushi / 元氣壽司, mall + floor, date + time",
+        "currency": "HK$",
+        "tax_line": false,
+        "service_charge": "10% added for dine-in (sit-down restaurant)",
+        "ordering_system": "Tablet ordering, conveyor-belt delivery; QR code printed on receipt for customer loyalty",
+        "items": "Japanese dish names in EN + ZH, plate colour/price tier shown",
+        "payment_methods": "Octopus, credit cards, WeChat Pay, Alipay HK",
+        "typical_spend": "HK$80-200 per person"
+      }
+    }
+  ],
+
+  "candidate_openrice_pages": {
+    "note": "These OpenRice photo pages (p- prefix) appeared in search results but are NOT confirmed receipts. Verify by opening in a browser and checking the photo. Receipt photos are labelled 收據 in the Chinese tab.",
+    "pages": [
+      {
+        "name_en": "McDonald's",
+        "name_zh": "麥當勞",
+        "candidate_urls": [
+          "https://www.openrice.com/en/hongkong/p-mcdonalds-p4627176",
+          "https://www.openrice.com/en/hongkong/p-mcdonalds-p96629",
+          "https://www.openrice.com/en/hongkong/p-mcdonalds-p3111187",
+          "https://www.openrice.com/en/hongkong/p-mcdonalds-p635746"
+        ]
+      },
+      {
+        "name_en": "Kentucky Fried Chicken (KFC)",
+        "name_zh": "肯德基",
+        "candidate_urls": [
+          "https://www.openrice.com/en/hongkong/p-kentucky-fried-chicken-p4200792",
+          "https://www.openrice.com/en/hongkong/p-kentucky-fried-chicken-p4088738",
+          "https://www.openrice.com/en/hongkong/p-kentucky-fried-chicken-p7711059"
+        ]
+      },
+      {
+        "name_en": "Fairwood",
+        "name_zh": "大快活",
+        "candidate_urls": [
+          "https://www.openrice.com/en/hongkong/p-fairwood-p64441",
+          "https://www.openrice.com/en/hongkong/p-fairwood-p1929188",
+          "https://www.openrice.com/en/hongkong/p-fairwood-p10781447"
+        ]
+      },
+      {
+        "name_en": "Yoshinoya",
+        "name_zh": "吉野家",
+        "candidate_urls": [
+          "https://www.openrice.com/en/hongkong/p-yoshinoya-p10102484",
+          "https://www.openrice.com/en/hongkong/p-yoshinoya-p4767478",
+          "https://www.openrice.com/en/hongkong/p-yoshinoya-p3237373"
+        ]
+      },
+      {
+        "name_en": "Burger King",
+        "name_zh": "漢堡王",
+        "candidate_urls": [
+          "https://www.openrice.com/en/hongkong/p-burger-king-p25128258",
+          "https://www.openrice.com/en/hongkong/p-%E6%BC%A2%E5%A0%A1%E7%8E%8B-p7297725"
+        ]
+      }
+    ]
+  },
+
+  "merchant_receipt_notes": {
+    "_note": "Research-based notes on HK receipt characteristics per category, for use in synthetic receipt generation.",
+    "fast_food_international": {
+      "merchants": ["McDonald's 麥當勞", "KFC 肯德基", "Burger King 漢堡王", "Pizza Hut 必勝客", "Subway", "Jollibee"],
+      "header": "Brand name in English (+ Chinese for local chains), branch address",
+      "currency": "HK$",
+      "tax": "None — HK has no GST/VAT",
+      "service_charge": "None — fast food is self-service",
+      "items": "Item name (EN primary, ZH secondary), quantity, unit price, line total",
+      "subtotal_label": "Subtotal / 小計",
+      "total_label": "Total / 合計 or 總計",
+      "payment_section": "Amount tendered, change given (cash); or card type + last 4 digits; or Octopus",
+      "octopus_note": "Octopus card (八達通) is the dominant contactless payment; amount deducted shown",
+      "order_number": "Printed on receipt for counter pickup",
+      "typical_width": "~58mm thermal paper"
+    },
+    "fast_food_local": {
+      "merchants": ["Cafe de Coral 大家樂", "Fairwood 大快活", "Maxim's MX 美心MX"],
+      "header": "Chinese brand name prominent, English secondary, store code",
+      "currency": "HK$",
+      "tax": "None",
+      "service_charge": "None — counter ordering, self-service",
+      "items": "Set meal number + name in ZH, e.g. 'A餐 烤豬扒飯'",
+      "subtotal_label": "小計",
+      "total_label": "合計",
+      "payment_methods": "Octopus dominant, cash, sometimes WeChat Pay/Alipay HK",
+      "numbered_ticket": "Receipt serves as pickup number ticket at Cafe de Coral"
+    },
+    "coffee_tea": {
+      "merchants": ["Starbucks 星巴克", "Pacific Coffee 太平洋咖啡", "Luckin Coffee 瑞幸咖啡", "% Arabica", "McCafé"],
+      "header": "Brand name + location/mall name",
+      "currency": "HK$",
+      "tax": "None",
+      "service_charge": "None",
+      "customisation": "Size, milk type, syrup pumps listed per line",
+      "loyalty": "Starbucks has star rewards barcode at bottom; Pacific Coffee has iCup card",
+      "typical_items": "Beverages + food items (sandwiches, cakes)",
+      "payment_methods": "Octopus, Visa/MC, brand-specific loyalty card, Alipay HK, WeChat Pay"
+    },
+    "supermarket": {
+      "merchants": ["Wellcome 惠康", "PARKnSHOP 百佳", "City'super", "AEON"],
+      "header": "Supermarket brand + branch name and address",
+      "currency": "HK$",
+      "tax": "None",
+      "service_charge": "None",
+      "items": "Product name (ZH primary, EN secondary), barcode optional, qty × unit price",
+      "member_discount": "Wellcome: Yuu points; PARKnSHOP: MoneyBack; shown as discount lines",
+      "subtotal_label": "小計 / Subtotal",
+      "total_label": "合計 / Total",
+      "payment_methods": "Octopus, VISA, Mastercard, cash",
+      "receipt_length": "Long — often 20-50 line items"
+    },
+    "convenience_store": {
+      "merchants": ["7-Eleven", "Circle K OK便利店", "VanGo", "759 Store 759阿信屋"],
+      "header": "Brand + store ID number",
+      "currency": "HK$",
+      "tax": "None",
+      "service_charge": "None",
+      "items": "Product barcode description, qty, price",
+      "services": "Bill payment, Octopus top-up, parcel pickup sometimes printed as service lines",
+      "payment_methods": "Octopus (very common), cash, credit cards less common at 7-Eleven/Circle K",
+      "receipt_width": "~58mm thermal paper",
+      "typical_items": "1-5 items, snacks/drinks/HK staples"
+    },
+    "casual_dining": {
+      "merchants": ["Genki Sushi 元氣壽司", "Spaghetti House", "Tsui Wah 翠華"],
+      "header": "Restaurant name EN + ZH, branch/mall address, table number, server name",
+      "currency": "HK$",
+      "tax": "None",
+      "service_charge": "10% — printed as separate line: '服務費 10%' or 'Service Charge 10%'",
+      "items": "Dish name ZH + EN, quantity, unit price",
+      "subtotal_label": "小計 / Sub-total",
+      "service_charge_label": "服務費 10% / Service Charge 10%",
+      "total_label": "合計 / Total",
+      "payment_methods": "Full range: Octopus, Visa, Mastercard, Alipay HK, WeChat Pay, Apple Pay",
+      "receipt_layout": "Wider format on some chains (~80mm), table receipt style"
+    },
+    "pharmacy_health_beauty": {
+      "merchants": ["Mannings 萬寧", "Watsons 屈臣氏", "Sa Sa 莎莎"],
+      "header": "Brand logo in header, branch address",
+      "currency": "HK$",
+      "tax": "None",
+      "service_charge": "None",
+      "items": "Product name (EN primary), barcode, qty × price",
+      "member_discount": "Mannings: member card discount shown; Watsons: points balance",
+      "total_label": "Total / 合計",
+      "payment_methods": "Octopus, credit cards, cash"
+    }
+  },
+
+  "search_strategy": {
+    "best_source": "OpenRice (openrice.com) — HK's largest restaurant review platform, users frequently upload receipt photos",
+    "openrice_how_to": [
+      "1. Search for merchant name on openrice.com",
+      "2. Open any branch page for that merchant",
+      "3. Click 'Photos' tab",
+      "4. Filter by '收據' (receipt) category on the left sidebar",
+      "5. Copy the photo page URL (format: /p-receipt-{merchant}-p{id} or /p-收據-{merchant}-p{id})"
+    ],
+    "other_sources": [
+      "Coconuts HK (coconuts.co) — viral receipt stories often include receipt images",
+      "SCMP (scmp.com) — occasional consumer complaint stories with receipt photos",
+      "TripAdvisor — some menu/counter photos, rarely actual receipts",
+      "Instagram/Facebook — users share receipts with price-complaint hashtags (harder to find via search)"
+    ],
+    "automation_note": "A Playwright/Selenium script could systematically open OpenRice photo pages and detect receipt images by filtering the 收據 tab. OpenRice uses BytePlus bot-protection so headless chrome with stealth is needed."
+  }
+}
